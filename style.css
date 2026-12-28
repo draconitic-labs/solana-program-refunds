@@ -8,6 +8,7 @@
 :root { --container: 1120px; }
 a:hover { color: var(--color-accent); }
 .bar { display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-size: var(--text-sm); }
+.bar nav { display: flex; gap: var(--space-lg); }
 .bar a { text-decoration: none; padding-block: var(--space-sm); }
 .mark { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); }
 

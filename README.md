@@ -2,6 +2,8 @@
 
 Get back the SOL that old Solana deploys still hold. Look up a deploy wallet, multisig vault or program ID at https://draconitic-labs.github.io/solana-program-refunds/.
 
+Traded on Serum or OpenBook? See https://draconitic-labs.github.io/solana-program-refunds/trades.html.
+
 Solana holds a refundable deposit for every account. Deploys leave it behind in two places:
 
 - **Upload buffers.** `solana program deploy` uploads the program to a buffer first. When a deploy is interrupted, the buffer stays on chain with the whole deposit. Its owner can close it at any time.
@@ -21,6 +23,12 @@ solana program close --buffers
 Close a single buffer with `solana program close <BUFFER_ADDRESS>`. If a multisig is about to approve an upgrade, keep the buffer that upgrade uses.
 
 To refund with a browser wallet or a Squads proposal, use the page. That includes a 5% fee to Draconitic Labs, which you can untick. Only the owner's signature can release a deposit.
+
+## Old Serum and OpenBook trades
+
+Serum v3 and OpenBook v1 opened an "open orders" account for every wallet and market, with a deposit of 0.02335776 SOL. On December 28, 2026, 496,318 wallets held 35,111 SOL in accounts with no funds or orders left in them. The `CloseOpenOrders` instruction (number 14) returns the whole deposit to the owner.
+
+Look up a wallet at https://draconitic-labs.github.io/solana-program-refunds/trades.html. Refunds there include a 5% fee to Draconitic Labs.
 
 ## Scan from the command line
 
