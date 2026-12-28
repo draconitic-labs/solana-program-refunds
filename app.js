@@ -110,20 +110,20 @@ const usd = (lamports) => (summary.sol_usd ? `, about $${Math.round((lamports / 
 function show(address, o, viaProgram) {
   const held = total(o.buffers), spare = o.programs.reduce((n, p) => n + p[2], 0);
   const parts = [];
-  if (viaProgram) parts.push(`<p>That program is controlled by <a href="?a=${address}">${address}</a>. This is everything the same owner can get back.</p>`);
+  if (viaProgram) parts.push(`<p>That program is controlled by <a href="?a=${address}">${address}</a>.</p>`);
   if (o.buffers.length) {
     parts.push(`<div class="block"><h2 class="num">${sol(held)} SOL refundable now${usd(held)}</h2>
       <p>${o.buffers.length === 1 ? "One upload buffer" : `${o.buffers.length} upload buffers`} left over from earlier deploys. If an upgrade is waiting for approval, keep the buffer it uses.</p>`);
     if (o.wallet) {
       parts.push(`<div class="actions"><button class="key primary" type="button" id="refund">Refund with a wallet</button>
-        <label class="check"><input type="checkbox" id="fee" checked> Send 5% to Draconitic Labs for finding it</label></div>
+        <label class="check"><input type="checkbox" id="fee" checked> Include the 5% fee</label></div>
         <p class="note" id="progress" role="status"></p>
         <p>Or run the official command with the deploy key. It closes every buffer that key owns.</p>
         ${command("solana program close --buffers")}`);
     } else {
       parts.push(`<p>The owner is a multisig vault or another program, so the refund is a proposal its members approve. Copy it here and import it as a transaction in Squads.</p>
         <div class="actions">${chunks(o.buffers).map((_, i, all) => `<button class="key${i ? "" : " primary"}" type="button" data-proposal="${i}">Copy proposal${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""}</button>`).join("")}
-        <label class="check"><input type="checkbox" id="fee" checked> Send 5% to Draconitic Labs for finding it</label></div>
+        <label class="check"><input type="checkbox" id="fee" checked> Include the 5% fee</label></div>
         <p class="note" id="progress" role="status"></p>`);
     }
     parts.push(`<div class="scroll"><table class="list"><thead><tr><th scope="col">Buffer</th><th scope="col" class="num">SOL</th></tr></thead><tbody>
@@ -214,7 +214,7 @@ $("lookup").addEventListener("submit", (e) => {
   $("f-buffers-note").textContent = `is sitting in ${t.buffers.toLocaleString("en-US")} upload buffers. Their owners can take it back today.`;
   $("f-spare").textContent = `${Math.round(t.spare_lamports / 1e9).toLocaleString("en-US")} SOL`;
   $("f-spare-note").textContent = `is more than ${t.programs.toLocaleString("en-US")} live programs need to hold. Upgrades return it.`;
-  $("updated").textContent = `Chain read ${summary.updated.replace("T", " ").replace("Z", " UTC")}.`;
+  $("updated").textContent = `Updated ${summary.updated.replace("T", " ").replace("Z", " UTC")}.`;
   drawField();
   addEventListener("resize", drawField);
   document.fonts?.ready.then(drawField);
