@@ -1,0 +1,47 @@
+# Solana Program Refunds
+
+> Finds refundable SOL deposits left behind by Solana program deploys and by old Serum v3 and OpenBook v1 trades, and builds the transaction that returns them to their owner. Amounts are in lamports; 1 SOL is 1,000,000,000 lamports. Every refund needs the owner's signature.
+
+## Look up an address
+
+- [Deploys](https://draconitic-labs.github.io/solana-program-refunds/?a=ADDRESS): ADDRESS is a deploy wallet, a multisig vault or a program ID.
+- [Trades](https://draconitic-labs.github.io/solana-program-refunds/trades.html?a=ADDRESS): ADDRESS is a wallet that traded on Serum or OpenBook.
+
+Refunds signed on these pages include a 5% fee to Draconitic Labs, which can be unticked on the deploys page. Building the instructions below yourself costs only the network fee.
+
+## Data files
+
+Static JSON, readable from any origin, no key. Base URL: https://draconitic-labs.github.io/solana-program-refunds/
+
+### Deploys
+
+- [data/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/summary.json): totals, scan time and slot, lamports per byte, SOL price in dollars.
+- `data/N.json`, where N is the sum of the address's character codes modulo 64.
+  - `owners[ADDRESS].buffers`: `[buffer, lamports]`, refundable now.
+  - `owners[ADDRESS].programs`: `[program, deposit, spare, last deploy slot, SBPF version]`. The spare lamports are returned by the next upgrade.
+  - `owners[ADDRESS].wallet`: true for a wallet, false for a multisig vault or other program address.
+  - `programs[PROGRAM_ID]`: the owner to look up.
+
+### Trades
+
+- [data/trades/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/trades/summary.json): totals.
+- `data/trades/N.json`, where N starts at 7 and becomes `(N * 31 + character code) % 4096` for each character of the address. `[ADDRESS]` lists the wallet's open orders accounts that held no funds and no orders when scanned.
+
+Example in Python:
+
+    from functools import reduce
+    deploy_file = sum(map(ord, address)) % 64
+    trades_file = reduce(lambda n, c: (n * 31 + ord(c)) % 4096, address, 7)
+
+Accounts may have been closed since the scan, so read them from the chain before building a transaction.
+
+## Get a deposit back without this site
+
+- Upload buffers, all of them owned by the default key: `solana program close --buffers`. One buffer: `solana program close BUFFER_ADDRESS`. List them first with `solana program show --buffers --buffer-authority ADDRESS`. Keep a buffer that a pending multisig upgrade will use.
+- Upload buffer instruction: program `BPFLoaderUpgradeab1e11111111111111111111111`, data `05000000`, accounts: buffer (writable), recipient (writable), owner (signer).
+- Open orders account instruction: program `9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin` (Serum v3) or `srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX` (OpenBook v1), data `000e000000`, accounts: open orders (writable), owner (signer), recipient (writable), market. The market address is bytes 13 to 44 of the open orders account. Each account returns 23,357,760 lamports.
+
+## Source
+
+- [Scanner and pages](https://github.com/draconitic-labs/solana-program-refunds), MIT license. `python3 scan.py --owner ADDRESS` prints one owner's deploy deposits from a live scan, with no packages to install.
+- [Report a problem](https://github.com/draconitic-labs/solana-program-refunds/issues)
