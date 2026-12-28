@@ -4,6 +4,8 @@ Get back the SOL that old Solana deploys still hold. Look up a deploy wallet, mu
 
 Launched an NFT mint? See https://draconitic-labs.github.io/solana-program-refunds/mints.html.
 
+Staked SOL in the past? See https://draconitic-labs.github.io/solana-program-refunds/stakes.html.
+
 Traded on Serum or OpenBook? See https://draconitic-labs.github.io/solana-program-refunds/trades.html.
 
 Solana holds a refundable deposit for every account. Deploys leave it behind in two places:
@@ -31,6 +33,12 @@ To refund with a browser wallet or a Squads proposal, use the page. That include
 A candy machine stored every name and link in its mint, so one built for 10,000 NFTs usually holds about 16.7 SOL. On December 28, 2026, 14,497 wallets held 28,810 SOL in 42,693 candy machines (v1, v2, v3 and Core). The `withdraw` instruction (`withdraw_funds` in v1 and v2) closes the account and returns the whole deposit to the wallet that controls it. NFTs already minted aren't affected, and the mint can't be reopened.
 
 Look up a wallet at https://draconitic-labs.github.io/solana-program-refunds/mints.html. Refunds there include a 5% fee to Draconitic Labs.
+
+## Idle SOL in stake accounts
+
+When a stake finishes unstaking, the SOL stays in its stake account until the owner withdraws it. On December 28, 2026, 117,481 wallets held 2,762,299 SOL that had finished unstaking over 30 epochs earlier. Another 160,947 wallets held 1,004,931 SOL that sits unstaked beside a live stake, such as MEV tips paid by Jito.
+
+Look up a wallet at https://draconitic-labs.github.io/solana-program-refunds/stakes.html. It withdraws from up to 15 accounts per signature, with a 1% fee to Draconitic Labs. For one account, `solana withdraw-stake <STAKE_ACCOUNT> <RECIPIENT> ALL` does the same without a fee.
 
 ## Old Serum and OpenBook trades
 
