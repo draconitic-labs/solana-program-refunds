@@ -30,6 +30,10 @@ Serum v3 and OpenBook v1 opened an "open orders" account for every wallet and ma
 
 Look up a wallet at https://draconitic-labs.github.io/solana-program-refunds/trades.html. Refunds there include a 5% fee to Draconitic Labs.
 
+## OpenBook V1 markets
+
+750,690 OpenBook V1 markets hold 647,688 SOL that their creators paid in rent. OpenBook has no instruction to return it yet; [issue 59](https://github.com/openbook-dex/program/issues/59) follows that work. Look up what a wallet paid at https://draconitic-labs.github.io/solana-program-refunds/openbook.html.
+
 ## Scan from the command line
 
 With Python 3.10 or later:

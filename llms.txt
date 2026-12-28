@@ -6,6 +6,7 @@
 
 - [Deploys](https://draconitic-labs.github.io/solana-program-refunds/?a=ADDRESS): ADDRESS is a deploy wallet, a multisig vault or a program ID.
 - [Trades](https://draconitic-labs.github.io/solana-program-refunds/trades.html?a=ADDRESS): ADDRESS is a wallet that traded on Serum or OpenBook.
+- [Markets](https://draconitic-labs.github.io/solana-program-refunds/openbook.html?a=ADDRESS): ADDRESS is a wallet that paid for OpenBook V1 markets, or a market. These deposits can't be claimed yet; OpenBook's maintainer plans a claim after Solana's last rent cut ([issue 59](https://github.com/openbook-dex/program/issues/59)).
 
 Refunds signed on these pages include a 5% fee to Draconitic Labs, which can be unticked on the deploys page. Building the instructions below yourself costs only the network fee.
 
@@ -26,6 +27,13 @@ Static JSON, readable from any origin, no key. Base URL: https://draconitic-labs
 
 - [data/trades/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/trades/summary.json): totals.
 - `data/trades/N.json`, where N starts at 7 and becomes `(N * 31 + character code) % 4096` for each character of the address. `[ADDRESS]` lists the wallet's open orders accounts that held no funds and no orders when scanned.
+
+### Markets
+
+- [data/openbook/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/openbook/summary.json): totals, and how many markets have been matched to the wallet that paid.
+- `data/openbook/N.json`, where N is the same calculation as for trades, modulo 1024.
+  - `payers[ADDRESS]`: `[markets, lamports held, lamports above today's minimum, largest 200]`. Each of the 200 is `[market, thousandths of a SOL held, thousandths above the minimum, month created]`.
+  - `markets[MARKET]`: the wallet that paid.
 
 Example in Python:
 
