@@ -2,6 +2,8 @@
 
 Get back the SOL that old Solana deploys still hold. Look up a deploy wallet, multisig vault or program ID at https://draconitic-labs.github.io/solana-program-refunds/.
 
+Launched an NFT mint? See https://draconitic-labs.github.io/solana-program-refunds/mints.html.
+
 Traded on Serum or OpenBook? See https://draconitic-labs.github.io/solana-program-refunds/trades.html.
 
 Solana holds a refundable deposit for every account. Deploys leave it behind in two places:
@@ -23,6 +25,12 @@ solana program close --buffers
 Close a single buffer with `solana program close <BUFFER_ADDRESS>`. If a multisig is about to approve an upgrade, keep the buffer that upgrade uses.
 
 To refund with a browser wallet or a Squads proposal, use the page. That includes a 5% fee to Draconitic Labs, which you can untick. Only the owner's signature can release a deposit.
+
+## Candy machines from old NFT mints
+
+A candy machine stored every name and link in its mint, so one built for 10,000 NFTs usually holds about 16.7 SOL. On December 28, 2026, 14,497 wallets held 28,810 SOL in 42,693 candy machines (v1, v2, v3 and Core). The `withdraw` instruction (`withdraw_funds` in v1 and v2) closes the account and returns the whole deposit to the wallet that controls it. NFTs already minted aren't affected, and the mint can't be reopened.
+
+Look up a wallet at https://draconitic-labs.github.io/solana-program-refunds/mints.html. Refunds there include a 5% fee to Draconitic Labs.
 
 ## Old Serum and OpenBook trades
 

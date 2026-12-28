@@ -1,10 +1,11 @@
 # Solana Program Refunds
 
-> Finds refundable SOL deposits left behind by Solana program deploys and by old Serum v3 and OpenBook v1 trades, and builds the transaction that returns them to their owner. Amounts are in lamports; 1 SOL is 1,000,000,000 lamports. Every refund needs the owner's signature.
+> Finds refundable SOL deposits left behind by Solana program deploys, NFT mints (candy machines) and old Serum v3 and OpenBook v1 trades, and builds the transaction that returns them to their owner. Amounts are in lamports; 1 SOL is 1,000,000,000 lamports. Every refund needs the owner's signature.
 
 ## Look up an address
 
 - [Deploys](https://draconitic-labs.github.io/solana-program-refunds/?a=ADDRESS): ADDRESS is a deploy wallet, a multisig vault or a program ID.
+- [Mints](https://draconitic-labs.github.io/solana-program-refunds/mints.html?a=ADDRESS): ADDRESS is the wallet that controls a candy machine, usually the one that launched the mint.
 - [Trades](https://draconitic-labs.github.io/solana-program-refunds/trades.html?a=ADDRESS): ADDRESS is a wallet that traded on Serum or OpenBook.
 - [Markets](https://draconitic-labs.github.io/solana-program-refunds/openbook.html?a=ADDRESS): ADDRESS is a wallet that paid for OpenBook V1 markets, or a market. These deposits can't be claimed yet; OpenBook's maintainer plans a claim after Solana's last rent cut ([issue 59](https://github.com/openbook-dex/program/issues/59)).
 
@@ -22,6 +23,11 @@ Static JSON, readable from any origin, no key. Base URL: https://draconitic-labs
   - `owners[ADDRESS].programs`: `[program, deposit, spare, last deploy slot, SBPF version]`. The spare lamports are returned by the next upgrade.
   - `owners[ADDRESS].wallet`: true for a wallet, false for a multisig vault or other program address.
   - `programs[PROGRAM_ID]`: the owner to look up.
+
+### Mints
+
+- [data/mints/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/mints/summary.json): totals.
+- `data/mints/N.json`, where N is the same calculation as for trades, modulo 256. `[ADDRESS]` lists `[candy machine, lamports, collection, minted, supply]`, largest first. Minted or supply is null where the account doesn't record it.
 
 ### Trades
 
@@ -47,6 +53,7 @@ Accounts may have been closed since the scan, so read them from the chain before
 
 - Upload buffers, all of them owned by the default key: `solana program close --buffers`. One buffer: `solana program close BUFFER_ADDRESS`. List them first with `solana program show --buffers --buffer-authority ADDRESS`. Keep a buffer that a pending multisig upgrade will use.
 - Upload buffer instruction: program `BPFLoaderUpgradeab1e11111111111111111111111`, data `05000000`, accounts: buffer (writable), recipient (writable), owner (signer).
+- Candy machine instruction: data `f1241d6fd01f68d9` for programs `cndyAnrLdpjq1Ssp1z8xxDsB8dxe7u4HL5Nxi2K5WXZ` (v1) and `cndy3Z4yapfJBmL3ShUp5exZKqR3z33thTzeNMm2gRZ` (v2), or `b712469c946da122` for `CndyV3LdqHUfDLmE5naZjVN8rBZz4tqhdefbAnjHG3JR` (v3) and `CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J` (Core). Accounts: candy machine (writable), owner (writable, signer). It returns the whole deposit and ends the mint for good; minted NFTs aren't affected.
 - Open orders account instruction: program `9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin` (Serum v3) or `srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX` (OpenBook v1), data `000e000000`, accounts: open orders (writable), owner (signer), recipient (writable), market. The market address is bytes 13 to 44 of the open orders account. Each account returns 23,357,760 lamports.
 
 ## Source
