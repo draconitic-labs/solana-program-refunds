@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Program Refunds: get old deploy deposits back</title>
+<meta name="description" content="Look up a Solana deploy wallet and see the SOL its leftover upload buffers and old programs can still return.">
+<link rel="canonical" href="https://draconitic-labs.github.io/solana-program-refunds/">
+<meta property="og:title" content="Solana Program Refunds">
+<meta property="og:description" content="Leftover Solana program uploads still hold their full deposit. Look up a deploy wallet and take it back.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h24v24l-6 4H2V6z' fill='%231d4ed8'/%3E%3Cpath d='M22 11H11l3-4M10 21h11l-3 4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar container">
+  <a class="mark" href="./">Solana Program Refunds</a>
+  <nav><a href="./">Deploys</a><a href="mints.html">Mints</a><a href="stakes.html">Stakes</a><a href="trades.html">Trades</a><a href="openbook.html">Markets</a><a href="https://github.com/draconitic-labs/solana-program-refunds">Source</a></nav>
+</header>
+<main>
+  <section class="hero container">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <h1>Old Solana uploads still hold your SOL</h1>
+    <p class="lead">Paste a deploy wallet, multisig vault or program ID.</p>
+    <form id="lookup">
+      <label class="visually-hidden" for="address">Deploy wallet, multisig vault or program ID</label>
+      <input id="address" name="a" autocomplete="off" spellcheck="false" placeholder="Address" required>
+      <button class="key primary" type="submit">Look up</button>
+    </form>
+    <p id="status" class="note" role="status"></p>
+  </section>
+
+  <section id="result" class="container result" hidden aria-live="polite"></section>
+
+  <section class="container figures" aria-label="Waiting across Solana">
+    <div><p class="figure" id="f-buffers">&nbsp;</p><p class="note" id="f-buffers-note">SOL in upload buffers, refundable today</p></div>
+    <div><p class="figure" id="f-spare">&nbsp;</p><p class="note" id="f-spare-note">SOL more than live programs now need, returned at their next upgrade</p></div>
+  </section>
+
+  <section class="container">
+    <h2>Three places a deposit gets left</h2>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Where</th><th scope="col">Why it is there</th><th scope="col">How it comes back</th></tr></thead>
+      <tbody>
+        <tr class="lit"><th scope="row">Upload buffers</th><td>An interrupted deploy left its upload behind.</td><td>Close the buffer. No running program reads it.</td></tr>
+        <tr><th scope="row">Live programs</th><td>Solana cut the deposit rate by 63% this autumn. Older programs hold the old amount.</td><td>The next upgrade returns the difference. It must be built for SBPFv3.</td></tr>
+        <tr><th scope="row">Retired programs</th><td>Still deployed, no longer used.</td><td>Closing returns everything and can’t be undone. Empty the accounts it owns first.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="container split">
+    <h2>What a refund costs</h2>
+    <div>
+      <p>The Solana command is free. Refunds made here include a 5% fee to Draconitic Labs, which you can untick. Only the owner’s signature can release a deposit.</p>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <p>Made by <a href="https://draconitic.com">Draconitic Labs</a>. <span id="updated"></span></p>
+  <p><a href="https://github.com/draconitic-labs/solana-program-refunds/issues">Report a problem</a></p>
+</footer>
+<script src="solana.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBook market rent: what your old markets still hold</title>
+<meta name="description" content="Paste the wallet that created your OpenBook V1 markets and see the SOL still deposited in them.">
+<link rel="canonical" href="https://draconitic-labs.github.io/solana-program-refunds/openbook.html">
+<meta property="og:title" content="OpenBook market rent">
+<meta property="og:description" content="Every OpenBook V1 market still holds the SOL its creator paid in rent. Look up what yours hold.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h24v24l-6 4H2V6z' fill='%231d4ed8'/%3E%3Cpath d='M22 11H11l3-4M10 21h11l-3 4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar container">
+  <a class="mark" href="./">Solana Program Refunds</a>
+  <nav><a href="./">Deploys</a><a href="mints.html">Mints</a><a href="stakes.html">Stakes</a><a href="trades.html">Trades</a><a href="openbook.html">Markets</a><a href="https://github.com/draconitic-labs/solana-program-refunds">Source</a></nav>
+</header>
+<main>
+  <section class="hero container">
+    <h1>Your OpenBook markets still hold SOL</h1>
+    <p class="lead">Paste the wallet that created them.</p>
+    <form id="lookup">
+      <label class="visually-hidden" for="address">Wallet that created the markets, or a market address</label>
+      <input id="address" name="a" autocomplete="off" spellcheck="false" placeholder="Wallet or market address" required>
+      <button class="key primary" type="submit">Look up</button>
+    </form>
+    <p id="status" class="note" role="status"></p>
+  </section>
+
+  <section id="result" class="container result" hidden aria-live="polite"></section>
+
+  <section class="container figures" aria-label="All OpenBook V1 markets">
+    <div><p class="figure" id="f-held">&nbsp;</p><p class="note" id="f-held-note">SOL held by OpenBook V1 markets</p></div>
+    <div><p class="figure" id="f-loose">&nbsp;</p><p class="note" id="f-loose-note">SOL of that is above today’s rent minimum</p></div>
+  </section>
+
+  <section class="container split">
+    <h2>It can’t be claimed yet</h2>
+    <div>
+      <p>OpenBook V1 has no instruction that gives market rent back. Its maintainer <a href="https://github.com/openbook-dex/program/issues/59">said in November</a> that the code is mostly ready and is waiting for Solana’s last rent cut, now expected in early 2027.</p>
+      <p>OpenBook will decide who gets paid and how much.</p>
+      <p><a id="tell" href="mailto:openbook@draconitic.com?subject=Tell%20me%20when%20OpenBook%20V1%20claims%20open">Email us</a> and we’ll tell you when claims open.</p>
+    </div>
+  </section>
+
+</main>
+<footer class="container">
+  <p>Made by <a href="https://draconitic.com">Draconitic Labs</a>, not affiliated with OpenBook. <span id="updated"></span></p>
+  <p><a href="https://github.com/draconitic-labs/solana-program-refunds/issues">Report a problem</a></p>
+</footer>
+<script src="openbook.js"></script>
+</body>
+</html>

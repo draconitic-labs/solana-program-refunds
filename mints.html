@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy machine refunds: get your NFT mint’s deposit back</title>
+<meta name="description" content="Candy machines keep their SOL deposit after the mint ends. Look up the wallet that ran yours and take it back.">
+<link rel="canonical" href="https://draconitic-labs.github.io/solana-program-refunds/mints.html">
+<meta property="og:title" content="Your old NFT mint still holds SOL">
+<meta property="og:description" content="Candy machines keep their SOL deposit after the mint ends. Look up the wallet that ran yours and take it back.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h24v24l-6 4H2V6z' fill='%231d4ed8'/%3E%3Cpath d='M22 11H11l3-4M10 21h11l-3 4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar container">
+  <a class="mark" href="./">Solana Program Refunds</a>
+  <nav><a href="./">Deploys</a><a href="mints.html">Mints</a><a href="stakes.html">Stakes</a><a href="trades.html">Trades</a><a href="openbook.html">Markets</a><a href="https://github.com/draconitic-labs/solana-program-refunds">Source</a></nav>
+</header>
+<main>
+  <section class="hero container">
+    <h1>Your old NFT mint still holds SOL</h1>
+    <p class="lead">Candy machines keep their deposit after the mint ends. Paste the wallet that ran yours.</p>
+    <form id="lookup">
+      <label class="visually-hidden" for="address">Wallet address</label>
+      <input id="address" name="a" autocomplete="off" spellcheck="false" placeholder="Wallet address" required>
+      <button class="key primary" type="submit">Look up</button>
+    </form>
+    <p id="status" class="note" role="status"></p>
+  </section>
+
+  <section id="result" class="container result" hidden aria-live="polite"></section>
+
+  <section class="container figures" aria-label="Waiting across Solana">
+    <div><p class="figure" id="f-sol">&nbsp;</p><p class="note">waiting in 42,693 old candy machines</p></div>
+    <div><p class="figure" id="f-wallets">&nbsp;</p><p class="note">wallets can take theirs back today</p></div>
+  </section>
+
+  <section class="container split">
+    <h2>What gets closed</h2>
+    <div>
+      <p>A candy machine is the account an NFT mint ran from. It stored every name and link, so the bigger the collection, the bigger the deposit. One built for 10,000 NFTs usually holds about 16.7 SOL. Closing it returns all of that deposit to the wallet that controls it.</p>
+      <p>NFTs people already minted aren’t affected. The mint can’t be reopened afterward, so leave out any you still sell from.</p>
+    </div>
+  </section>
+
+  <section class="container split">
+    <h2>What a refund costs</h2>
+    <div>
+      <p>5% of what comes back goes to Draconitic Labs. Only your wallet’s signature can release a deposit.</p>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <p>Made by <a href="https://draconitic.com">Draconitic Labs</a>. <span id="updated"></span></p>
+  <p><a href="https://github.com/draconitic-labs/solana-program-refunds/issues">Report a problem</a></p>
+</footer>
+<script src="solana.js"></script>
+<script src="mints.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+# Solana Program Refunds
+
+> Finds refundable SOL deposits left behind by Solana program deploys, NFT mints (candy machines), old Serum v3 and OpenBook v1 trades, and unstaked SOL left in stake accounts, and builds the transaction that returns them to their owner. Amounts are in lamports; 1 SOL is 1,000,000,000 lamports. Every refund needs the owner's signature.
+
+## Look up an address
+
+- [Deploys](https://draconitic-labs.github.io/solana-program-refunds/?a=ADDRESS): ADDRESS is a deploy wallet, a multisig vault or a program ID.
+- [Mints](https://draconitic-labs.github.io/solana-program-refunds/mints.html?a=ADDRESS): ADDRESS is the wallet that controls a candy machine, usually the one that launched the mint.
+- [Stakes](https://draconitic-labs.github.io/solana-program-refunds/stakes.html?a=ADDRESS): ADDRESS is the wallet that can withdraw from the stake accounts.
+- [Trades](https://draconitic-labs.github.io/solana-program-refunds/trades.html?a=ADDRESS): ADDRESS is a wallet that traded on Serum or OpenBook.
+- [Markets](https://draconitic-labs.github.io/solana-program-refunds/openbook.html?a=ADDRESS): ADDRESS is a wallet that paid for OpenBook V1 markets, or a market. These deposits can't be claimed yet; OpenBook's maintainer plans a claim after Solana's last rent cut ([issue 59](https://github.com/openbook-dex/program/issues/59)).
+
+Refunds signed on these pages include a fee to Draconitic Labs: 1% on the stakes page and 5% on the others, which can be unticked on the deploys page. Building the instructions below yourself costs only the network fee.
+
+## Data files
+
+Static JSON, readable from any origin, no key. Base URL: https://draconitic-labs.github.io/solana-program-refunds/
+
+### Deploys
+
+- [data/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/summary.json): totals, scan time and slot, lamports per byte, SOL price in dollars.
+- `data/N.json`, where N is the sum of the address's character codes modulo 64.
+  - `owners[ADDRESS].buffers`: `[buffer, lamports]`, refundable now.
+  - `owners[ADDRESS].programs`: `[program, deposit, spare, last deploy slot, SBPF version]`. The spare lamports are returned by the next upgrade.
+  - `owners[ADDRESS].wallet`: true for a wallet, false for a multisig vault or other program address.
+  - `programs[PROGRAM_ID]`: the owner to look up.
+
+### Mints
+
+- [data/mints/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/mints/summary.json): totals.
+- `data/mints/N.json`, where N is the same calculation as for trades, modulo 256. `[ADDRESS]` lists `[candy machine, lamports, collection, minted, supply]`, largest first. Minted or supply is null where the account doesn't record it.
+
+### Stakes
+
+- [data/stakes/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/stakes/summary.json): totals. `idle` is SOL that finished unstaking over 30 epochs ago, and `extra` is SOL sitting unstaked beside a live stake.
+- `data/stakes/N.json`, where N is the same calculation as for trades. `[ADDRESS]` lists `[stake account, lamports that can be withdrawn, kind]`, largest first, from 0.01 SOL up. Kind 0 finished unstaking, 1 is spare SOL beside a live stake, 2 was never staked.
+
+### Trades
+
+- [data/trades/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/trades/summary.json): totals.
+- `data/trades/N.json`, where N starts at 7 and becomes `(N * 31 + character code) % 4096` for each character of the address. `[ADDRESS]` lists the wallet's open orders accounts that held no funds and no orders when scanned.
+
+### Markets
+
+- [data/openbook/summary.json](https://draconitic-labs.github.io/solana-program-refunds/data/openbook/summary.json): totals, and how many markets have been matched to the wallet that paid.
+- `data/openbook/N.json`, where N is the same calculation as for trades, modulo 1024.
+  - `payers[ADDRESS]`: `[markets, lamports held, lamports above today's minimum, largest 200]`. Each of the 200 is `[market, thousandths of a SOL held, thousandths above the minimum, month created]`.
+  - `markets[MARKET]`: the wallet that paid.
+
+Example in Python:
+
+    from functools import reduce
+    deploy_file = sum(map(ord, address)) % 64
+    trades_file = reduce(lambda n, c: (n * 31 + ord(c)) % 4096, address, 7)
+
+Accounts may have been closed since the scan, so read them from the chain before building a transaction.
+
+## Get a deposit back without this site
+
+- Upload buffers, all of them owned by the default key: `solana program close --buffers`. One buffer: `solana program close BUFFER_ADDRESS`. List them first with `solana program show --buffers --buffer-authority ADDRESS`. Keep a buffer that a pending multisig upgrade will use.
+- Upload buffer instruction: program `BPFLoaderUpgradeab1e11111111111111111111111`, data `05000000`, accounts: buffer (writable), recipient (writable), owner (signer).
+- Stake account, from the command line: `solana withdraw-stake STAKE_ACCOUNT RECIPIENT AMOUNT`, where AMOUNT is in SOL, or `ALL` once it has finished unstaking.
+- Candy machine instruction: data `f1241d6fd01f68d9` for programs `cndyAnrLdpjq1Ssp1z8xxDsB8dxe7u4HL5Nxi2K5WXZ` (v1) and `cndy3Z4yapfJBmL3ShUp5exZKqR3z33thTzeNMm2gRZ` (v2), or `b712469c946da122` for `CndyV3LdqHUfDLmE5naZjVN8rBZz4tqhdefbAnjHG3JR` (v3) and `CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J` (Core). Accounts: candy machine (writable), owner (writable, signer). It returns the whole deposit and ends the mint for good; minted NFTs aren't affected.
+- Open orders account instruction: program `9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin` (Serum v3) or `srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX` (OpenBook v1), data `000e000000`, accounts: open orders (writable), owner (signer), recipient (writable), market. The market address is bytes 13 to 44 of the open orders account. Each account returns 23,357,760 lamports.
+
+## Source
+
+- [Scanner and pages](https://github.com/draconitic-labs/solana-program-refunds), MIT license. `python3 scan.py --owner ADDRESS` prints one owner's deploy deposits from a live scan, with no packages to install.
+- [Report a problem](https://github.com/draconitic-labs/solana-program-refunds/issues)

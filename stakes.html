@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle SOL in old Solana stake accounts: withdraw it</title>
+<meta name="description" content="SOL you unstaked stays in the stake account until you withdraw it. Look up your wallet and take it back.">
+<link rel="canonical" href="https://draconitic-labs.github.io/solana-program-refunds/stakes.html">
+<meta property="og:title" content="Your old stake accounts still hold SOL">
+<meta property="og:description" content="SOL you unstaked stays in the stake account until you withdraw it. Look up your wallet and take it back.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h24v24l-6 4H2V6z' fill='%231d4ed8'/%3E%3Cpath d='M22 11H11l3-4M10 21h11l-3 4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar container">
+  <a class="mark" href="./">Solana Program Refunds</a>
+  <nav><a href="./">Deploys</a><a href="mints.html">Mints</a><a href="stakes.html">Stakes</a><a href="trades.html">Trades</a><a href="openbook.html">Markets</a><a href="https://github.com/draconitic-labs/solana-program-refunds">Source</a></nav>
+</header>
+<main>
+  <section class="hero container">
+    <h1>Your old stake accounts still hold SOL</h1>
+    <p class="lead">Unstaked SOL waits there, earning nothing, until you withdraw it. Paste your wallet.</p>
+    <form id="lookup">
+      <label class="visually-hidden" for="address">Wallet address</label>
+      <input id="address" name="a" autocomplete="off" spellcheck="false" placeholder="Wallet address" required>
+      <button class="key primary" type="submit">Look up</button>
+    </form>
+    <p id="status" class="note" role="status"></p>
+  </section>
+
+  <section id="result" class="container result" hidden aria-live="polite"></section>
+
+  <section class="container figures" aria-label="Waiting across Solana">
+    <div><p class="figure" id="f-sol">&nbsp;</p><p class="note">unstaked over 30 epochs ago and never withdrawn</p></div>
+    <div><p class="figure" id="f-extra">&nbsp;</p><p class="note">sitting unstaked beside a live stake</p></div>
+  </section>
+
+  <section class="container split">
+    <h2>What the lookup finds</h2>
+    <div>
+      <p><strong>Unstaked SOL.</strong> When a stake finishes unstaking, the SOL stays in its stake account and earns nothing until you withdraw it.</p>
+      <p><strong>Spare SOL beside a live stake.</strong> Some SOL in a stake account isn’t staked, such as the MEV tips that Jito pays into it. Taking it out leaves your stake and its rewards alone.</p>
+    </div>
+  </section>
+
+  <section class="container split">
+    <h2>What a withdrawal costs</h2>
+    <div>
+      <p>1% of what comes back goes to Draconitic Labs. Only your wallet’s signature can withdraw a stake. Many wallets can also withdraw unstaked SOL for free, one account at a time, from their staking screen.</p>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <p>Made by <a href="https://draconitic.com">Draconitic Labs</a>. <span id="updated"></span></p>
+  <p><a href="https://github.com/draconitic-labs/solana-program-refunds/issues">Report a problem</a></p>
+</footer>
+<script src="solana.js"></script>
+<script src="stakes.js"></script>
+</body>
+</html>
